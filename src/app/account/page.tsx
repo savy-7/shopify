@@ -151,6 +151,14 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
 }
 
 function OrderLineItemRow({ item }: { item: OrderLineItem }) {
+  // The Customer Account API gives a line item a product id, not its
+  // collections, so there's no way to ask whether it's a hamper. Packs are
+  // photographed tall and hampers wide, which is enough to choose the right
+  // treatment: multiply only suits a cut-out pack on white.
+  const wide = Boolean(
+    item.image?.width && item.image?.height && item.image.width > item.image.height * 1.2
+  );
+
   return (
     <li className="flex items-center gap-3">
       <span className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl bg-stone">
@@ -164,7 +172,7 @@ function OrderLineItemRow({ item }: { item: OrderLineItem }) {
             // multiply drops it out against the thumbnail's own background.
             // `fill` rather than width/height: the Customer Account API's
             // Image type allows both to come back null.
-            className="pack-blend object-contain p-1.5"
+            className={`${wide ? "" : "pack-blend"} object-contain p-1.5`}
           />
         )}
       </span>

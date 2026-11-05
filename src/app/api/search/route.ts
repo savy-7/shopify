@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { getProducts, orderProducts } from "@/lib/shopify/products";
-import { accentFor, shortNameFor, packClassName, ACCENT_HEX } from "@/lib/brand/palette";
+import { accentOf, shortNameFor, packClassName, ACCENT_HEX } from "@/lib/brand/palette";
 import { formatMoney } from "@/lib/format";
 
 /**
@@ -16,8 +16,8 @@ export async function GET() {
     handle: product.handle,
     title: product.title,
     shortName: shortNameFor(product.handle, product.title),
-    accent: ACCENT_HEX[accentFor(product.handle)],
-    packClass: packClassName(product.handle),
+    accent: ACCENT_HEX[accentOf(product)],
+    packClass: packClassName(product),
     image: product.featuredImage,
     price:
       Number(product.priceRange.minVariantPrice.amount) > 0

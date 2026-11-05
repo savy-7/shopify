@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "./CartProvider";
 import { formatMoney } from "@/lib/format";
-import { ACCENT_HEX, accentFor, packClassName } from "@/lib/brand/palette";
+import { ACCENT_HEX, accentOf, isHamper, packClassName } from "@/lib/brand/palette";
 import NutIcon, { iconForHandle } from "@/components/ui/NutIcon";
 
 export default function CartDrawer() {
@@ -98,8 +98,9 @@ export default function CartDrawer() {
         ) : (
           <ul className="flex-1 divide-y divide-ink/10 overflow-y-auto px-6">
             {lines.map((line) => {
-              const handle = line.merchandise.product.handle;
-              const accent = ACCENT_HEX[accentFor(handle)];
+              const product = line.merchandise.product;
+              const handle = product.handle;
+              const accent = ACCENT_HEX[accentOf(product)];
               const image = line.merchandise.product.featuredImage;
               const rowPending = pendingLineIds.has(line.id);
 
@@ -118,7 +119,11 @@ export default function CartDrawer() {
                         width={image.width}
                         height={image.height}
                         sizes="80px"
-                        className={`${packClassName(handle)} h-[88%] w-auto object-contain`}
+                        // A hamper's wide photo fills the tile's width instead
+                        // of being held to its height like a tall pack.
+                        className={`${packClassName(product)} object-contain ${
+                          isHamper(product) ? "h-auto w-full" : "h-[88%] w-auto"
+                        }`}
                       />
                     )}
                   </div>

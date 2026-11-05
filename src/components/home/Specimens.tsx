@@ -5,7 +5,7 @@ import {
   ACCENT_TEXT_HEX,
   accentFor,
   botanicalFor,
-  isPack,
+  isHamper,
   packClassName,
   shortNameFor,
 } from "@/lib/brand/palette";
@@ -15,7 +15,7 @@ export default function Specimens({ products }: { products: Product[] }) {
   // Packs only. A hamper has no species name and is photographed as a styled
   // gift scene, so it would sit oddly inside a botanical plate's leaf ring —
   // it gets its own section instead.
-  const specimens: Specimen[] = products.filter((p) => isPack(p.handle)).map((product) => {
+  const specimens: Specimen[] = products.filter((p) => !isHamper(p)).map((product) => {
     const amount = Number(product.priceRange.minVariantPrice.amount);
     const accent = accentFor(product.handle);
 
@@ -27,7 +27,7 @@ export default function Specimens({ products }: { products: Product[] }) {
       accent: ACCENT_HEX[accent],
       accentInk: ACCENT_TEXT_HEX[accent],
       available: product.availableForSale,
-      packClass: packClassName(product.handle),
+      packClass: packClassName(product),
       // Unpriced SKUs read as ₹0 in Shopify. Showing that would be worse than
       // showing nothing, so the caption falls back until a price is set.
       price: amount > 0 ? formatMoney(product.priceRange.minVariantPrice) : null,

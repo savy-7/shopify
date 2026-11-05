@@ -3,7 +3,6 @@
 import { useRef, useState } from "react";
 import Image from "next/image";
 import type { ShopifyImage } from "@/lib/shopify/types";
-import { packClassName } from "@/lib/brand/palette";
 
 /**
  * Single-frame image slider for the product page.
@@ -16,12 +15,16 @@ import { packClassName } from "@/lib/brand/palette";
  */
 export default function ProductGallery({
   images,
-  handle,
+  packClass,
+  hamper = false,
   title,
   accent,
 }: {
   images: ShopifyImage[];
-  handle: string;
+  /** Blend classes for a cut-out pack shot; empty for a styled photograph. */
+  packClass: string;
+  /** Hamper photos are wide (the box seen front and back), not a tall pack. */
+  hamper?: boolean;
   title: string;
   accent: string;
 }) {
@@ -60,7 +63,9 @@ export default function ProductGallery({
           {images.map((image, i) => (
             <div
               key={image.url}
-              className="flex aspect-square w-full shrink-0 snap-center items-center justify-center p-8"
+              className={`flex w-full shrink-0 snap-center items-center justify-center ${
+                hamper ? "aspect-[3/2] p-4 sm:p-5" : "aspect-square p-8"
+              }`}
             >
               <Image
                 src={image.url}
@@ -69,7 +74,12 @@ export default function ProductGallery({
                 height={image.height}
                 priority={i === 0}
                 sizes="(max-width: 1024px) 92vw, 44vw"
-                className={`${packClassName(handle)} max-h-full w-auto object-contain`}
+                // A pack is tall, so it is held to the frame's height; a wide
+                // hamper photo would overflow the frame sideways that way and
+                // has to be held to its width instead.
+                className={`${packClass} object-contain ${
+                  hamper ? "h-auto max-h-full w-full" : "max-h-full w-auto"
+                }`}
               />
             </div>
           ))}

@@ -39,6 +39,11 @@ const PRODUCT_FIELDS = `#graphql
     description
     descriptionHtml
     availableForSale
+    collections(first: 10) {
+      nodes {
+        handle
+      }
+    }
     featuredImage {
       url
       width

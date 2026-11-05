@@ -10,6 +10,9 @@ export type ShopifyImage = {
   altText: string | null;
 };
 
+/** Which Shopify collections a product sits in; how hampers are told from packs. */
+export type CollectionRefs = { nodes: { handle: string }[] };
+
 export type ProductVariant = {
   /** Storefront global id, e.g. gid://shopify/ProductVariant/123. */
   id: string;
@@ -28,6 +31,7 @@ export type CartLine = {
     product: {
       title: string;
       handle: string;
+      collections: CollectionRefs;
       featuredImage: ShopifyImage | null;
     };
   };
@@ -52,6 +56,7 @@ export type Product = {
   /** Merchant-authored HTML from Shopify admin. */
   descriptionHtml: string;
   availableForSale: boolean;
+  collections: CollectionRefs;
   featuredImage: ShopifyImage | null;
   priceRange: {
     minVariantPrice: Money;

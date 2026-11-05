@@ -10,8 +10,12 @@ import { formatMoney } from "@/lib/format";
 import {
   ACCENT_HEX,
   ACCENT_TEXT_HEX,
+  DEFAULT_HAMPER_SIZE,
   SPECIMEN_ORDER,
-  accentFor,
+  accentOf,
+  isHamper,
+  packClassName,
+  sizeFor,
 } from "@/lib/brand/palette";
 
 export function generateStaticParams() {
@@ -41,9 +45,19 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
 
   if (!product) notFound();
 
-  const accent = accentFor(product.handle);
+  const hamper = isHamper(product);
+  const accent = accentOf(product);
   const accentHex = ACCENT_HEX[accent];
   const accentInk = ACCENT_TEXT_HEX[accent];
+
+  // A pack is "250 g"; a hamper is a box of several, whose weight differs
+  // per hamper — say what we know, and no more.
+  const size = sizeFor(product);
+  const sizeLine = hamper
+    ? size === DEFAULT_HAMPER_SIZE
+      ? "Gift hamper"
+      : `Gift hamper — ${size}`
+    : "Net wt. 250 g — 100% veg";
 
   const variant = product.variants.edges[0]?.node;
   const amount = Number(product.priceRange.minVariantPrice.amount);
@@ -72,7 +86,8 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
       <div className="mx-auto grid max-w-[110rem] gap-12 px-5 py-10 sm:px-8 lg:grid-cols-2 lg:gap-16 lg:py-14">
         <ProductGallery
           images={images}
-          handle={product.handle}
+          packClass={packClassName(product)}
+          hamper={hamper}
           title={product.title}
           accent={accentHex}
         />
@@ -81,7 +96,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
             reachable while the images scroll. */}
         <div className="lg:sticky lg:top-24 lg:h-fit">
           <p className="font-numeral text-[0.66rem] uppercase tracking-[0.26em] text-ink/45">
-            Net wt. 250 g — 100% veg
+            {sizeLine}
           </p>
 
           <h1 className="mt-5 text-[2.4rem] leading-[0.95] font-semibold tracking-[-0.012em] sm:text-5xl">
@@ -114,8 +129,13 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
           {product.descriptionHtml ? (
             <div
               className="prose-brand mt-12 border-t border-ink/10 pt-10"
-              // Merchant-authored content from their own Shopify admin.
-              dangerouslySetInnerHTML={{ __html: product.descriptionHtml }}
+              // Merchant-authored content from their own Shopify admin. A
+              // description that opens with its own title (the hampers do)
+              // would otherwise give the page a second <h1>; the product's
+              // name above is the page's one main heading.
+              dangerouslySetInnerHTML={{
+                __html: product.descriptionHtml.replace(/<(\/?)h1\b/gi, "<$1h2"),
+              }}
             />
           ) : (
             <p className="mt-12 border-t border-ink/10 pt-10 text-ink/50">

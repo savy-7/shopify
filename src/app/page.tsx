@@ -9,7 +9,7 @@ import Gifting from "@/components/home/Gifting";
 import Closing from "@/components/home/Closing";
 import Ticker from "@/components/ui/Ticker";
 import { getProducts, orderProducts } from "@/lib/shopify/products";
-import { isPack } from "@/lib/brand/palette";
+import { isHamper } from "@/lib/brand/palette";
 import { PACK_LINE } from "@/lib/brand/content";
 
 export default async function Home() {
@@ -17,8 +17,8 @@ export default async function Home() {
   // The hampers are presented on their own terms in the gifting section —
   // they're a styled gift photograph, not a cut-out pack, so they don't
   // belong in the hero's pack row or the botanical plates.
-  const packs = products.filter((product) => isPack(product.handle));
-  const hampers = products.filter((product) => !isPack(product.handle));
+  const packs = products.filter((product) => !isHamper(product));
+  const hampers = products.filter((product) => isHamper(product));
 
   const tickerItems = packs.length ? packs.map((p) => p.title) : [PACK_LINE];
 

@@ -6,7 +6,7 @@ import Botanical from "@/components/ui/Botanical";
 import ProductCard from "@/components/product/ProductCard";
 import WaitlistForm from "@/components/gifting/WaitlistForm";
 import { getProducts } from "@/lib/shopify/products";
-import { isPack } from "@/lib/brand/palette";
+import { isHamper } from "@/lib/brand/palette";
 
 export const metadata: Metadata = {
   title: "Gifting & Hampers",
@@ -20,7 +20,9 @@ export const metadata: Metadata = {
  * rather than a button that goes nowhere.
  */
 export default async function GiftingPage() {
-  const hampers = (await getProducts()).filter((product) => !isPack(product.handle));
+  // Whatever is in the "Gifting & Hampers" collection in Shopify — nothing to
+  // keep in sync here.
+  const hampers = (await getProducts()).filter((product) => isHamper(product));
 
   return (
     <div>

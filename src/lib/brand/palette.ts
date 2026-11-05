@@ -56,19 +56,36 @@ type BrandProduct = {
    * anything that isn't a single-ingredient pack.
    */
   botanical: string | null;
-  /**
-   * False for products that aren't one of the packs: the hampers, which are
-   * photographed as a styled gift scene rather than a pack shot on white.
-   * They are excluded from the specimen plates and the hero's pack row (both
-   * of which assume a cut-out pack and a species name), and their photographs
-   * skip the multiply composite, which would tint a full-bleed photo.
-   */
-  isPack?: boolean;
   /** Shown under the name on a card. Defaults to the standard pack size. */
   size?: string;
 };
 
 export const DEFAULT_PACK_SIZE = "250 g";
+/** What a hamper's card says when it has no entry (or no size) in the table below. */
+export const DEFAULT_HAMPER_SIZE = "Gift hamper";
+
+/**
+ * Whether a product is a hamper is decided by Shopify, not by this file: it
+ * is one if it sits in this collection (Shopify admin → Products →
+ * Collections → "Gifting & Hampers"). Adding a product there is all it takes
+ * for it to appear on the gifting page, be styled as a gift set, and stay out
+ * of the pack-only surfaces. This used to be a list of handles kept here, and
+ * a hamper added in Shopify that wasn't also added to that list silently
+ * counted as a pack and never showed up.
+ *
+ * Hampers are photographed as a styled gift scene rather than a cut-out pack
+ * on white, so they are kept out of the specimen plates and the hero's pack
+ * row (both assume a cut-out pack and a species name), and their photographs
+ * skip the multiply composite, which would darken a full-bleed photo.
+ */
+export const HAMPER_COLLECTION = "gifting-hampers";
+
+/** Anything carrying its collections: a Product, or a product inside a cart line. */
+type WithCollections = { handle: string; collections?: { nodes: { handle: string }[] } };
+
+export function isHamper(product: WithCollections): boolean {
+  return Boolean(product.collections?.nodes.some((c) => c.handle === HAMPER_COLLECTION));
+}
 
 const BRAND: Record<string, BrandProduct> = {
   "premium-almonds": { accent: "almond", shortName: "Almonds", botanical: "Prunus dulcis — the almond" },
@@ -80,27 +97,33 @@ const BRAND: Record<string, BrandProduct> = {
   "premium-raisins": { accent: "raisin", shortName: "Raisins", botanical: "Vitis vinifera — the grape" },
   "premium-arabian-dates": { accent: "date", shortName: "Dates", botanical: "Phoenix dactylifera — the date" },
   "premium-walnuts": { accent: "walnut", shortName: "Walnuts", botanical: "Juglans regia — the walnut" },
-  // Gift hampers. Sold alongside the packs but presented differently — see
-  // the isPack note above.
+  // Hampers only need an entry here to refine their card (a size line, a
+  // short name); whether they are hampers at all comes from Shopify — see
+  // HAMPER_COLLECTION above. A hamper with no entry still works.
   "dry-fruit-celebration-hamper": {
     accent: "festive",
     shortName: "Festive Delight",
     botanical: null,
-    isPack: false,
     size: "4 packs · 1 kg",
   },
 };
 
-/** Display order for the hero rotator, sequenced so adjacent accents contrast. */
-export const SPECIMEN_ORDER = Object.keys(BRAND).filter((handle) => isPack(handle));
-
-/** True for the single-ingredient packs; false for the hampers. */
-export function isPack(handle: string): boolean {
-  return BRAND[handle]?.isPack !== false;
-}
+/**
+ * Display order for the hero rotator, sequenced so adjacent accents contrast.
+ * Packs only — orderProducts() appends anything not listed, and the pages
+ * that show packs filter the hampers out first.
+ */
+export const SPECIMEN_ORDER = Object.keys(BRAND).filter(
+  (handle) => BRAND[handle].accent !== "festive"
+);
 
 export function accentFor(handle: string): Accent {
   return BRAND[handle]?.accent ?? DEFAULT_ACCENT;
+}
+
+/** As accentFor, but a hamper is always the festive accent, listed or not. */
+export function accentOf(product: WithCollections): Accent {
+  return isHamper(product) ? "festive" : accentFor(product.handle);
 }
 
 export function shortNameFor(handle: string, fallback: string): string {
@@ -111,8 +134,11 @@ export function botanicalFor(handle: string): string | null {
   return BRAND[handle]?.botanical ?? null;
 }
 
-export function sizeFor(handle: string): string {
-  return BRAND[handle]?.size ?? DEFAULT_PACK_SIZE;
+export function sizeFor(product: WithCollections): string {
+  const configured = BRAND[product.handle]?.size;
+  if (configured) return configured;
+  // "250 g" is the standard pack; saying it of an unlisted hamper would be wrong.
+  return isHamper(product) ? DEFAULT_HAMPER_SIZE : DEFAULT_PACK_SIZE;
 }
 
 /**
@@ -135,9 +161,9 @@ export function isPaleAccent(accent: Accent): boolean {
  */
 const NON_WHITE_BACKDROP = new Set(["nuts-seeds-mix"]);
 
-export function packClassName(handle: string): string {
+export function packClassName(product: WithCollections): string {
   // A styled photograph, not a pack on white: multiplying it would darken the
   // whole image into the page background rather than drop a backdrop out.
-  if (!isPack(handle)) return "";
-  return NON_WHITE_BACKDROP.has(handle) ? "pack-blend pack-normalize" : "pack-blend";
+  if (isHamper(product)) return "";
+  return NON_WHITE_BACKDROP.has(product.handle) ? "pack-blend pack-normalize" : "pack-blend";
 }

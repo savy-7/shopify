@@ -366,7 +366,7 @@ function PackSpot({ product, index }: { product: Product; index: number }) {
           width={image.width}
           height={image.height}
           sizes="(max-width: 1024px) 30vw, 14vw"
-          className={`${packClassName(product.handle)} pack-spot-img animate-settle absolute bottom-0 left-0 h-full w-auto max-w-none origin-bottom -translate-x-1/2 sm:rotate-[var(--tilt)] transition-[translate,rotate,scale,opacity] duration-500 ease-[var(--ease-brand)] group-hover:-translate-y-[7%] group-hover:scale-[1.04] group-hover:rotate-0 group-focus-visible:-translate-y-[7%] group-focus-visible:rotate-0 lg:rotate-0`}
+          className={`${packClassName(product)} pack-spot-img animate-settle absolute bottom-0 left-0 h-full w-auto max-w-none origin-bottom -translate-x-1/2 sm:rotate-[var(--tilt)] transition-[translate,rotate,scale,opacity] duration-500 ease-[var(--ease-brand)] group-hover:-translate-y-[7%] group-hover:scale-[1.04] group-hover:rotate-0 group-focus-visible:-translate-y-[7%] group-focus-visible:rotate-0 lg:rotate-0`}
           style={{ animationDelay: `${delay}ms` }}
         />
 

@@ -37,6 +37,11 @@ const CART_FRAGMENT = `#graphql
               product {
                 title
                 handle
+                collections(first: 10) {
+                  nodes {
+                    handle
+                  }
+                }
                 featuredImage {
                   url
                   width

@@ -6,8 +6,8 @@ import type { Product } from "@/lib/shopify/types";
 import {
   ACCENT_HEX,
   ACCENT_TEXT_HEX,
-  accentFor,
-  isPack,
+  accentOf,
+  isHamper,
   packClassName,
   shortNameFor,
   sizeFor,
@@ -23,13 +23,13 @@ export default function ProductCard({
   product: Product;
   priority?: boolean;
 }) {
-  const accent = accentFor(product.handle);
+  const accent = accentOf(product);
   const amount = Number(product.priceRange.minVariantPrice.amount);
   const variant = product.variants.edges[0]?.node;
   const { addItem, isPending } = useCart();
   // A hamper's photograph is a full styled scene, so it fills the tile
   // instead of standing in it the way a cut-out pack does.
-  const packShot = isPack(product.handle);
+  const packShot = !isHamper(product);
 
   const canQuickAdd = Boolean(variant) && amount > 0 && product.availableForSale;
 
@@ -89,7 +89,7 @@ export default function ProductCard({
               height={product.featuredImage.height}
               priority={priority}
               sizes="(max-width: 640px) 45vw, (max-width: 1024px) 30vw, 22vw"
-              className={`${packClassName(product.handle)} h-[86%] w-auto object-contain transition-transform duration-600 ease-[var(--ease-brand)] group-hover:-translate-y-2 group-hover:scale-[1.03]`}
+              className={`${packClassName(product)} h-[86%] w-auto object-contain transition-transform duration-600 ease-[var(--ease-brand)] group-hover:-translate-y-2 group-hover:scale-[1.03]`}
             />
           ) : (
             <Image
@@ -132,7 +132,7 @@ export default function ProductCard({
         </p>
       </div>
       <p className="mt-1 font-numeral text-[0.62rem] uppercase tracking-[0.18em] text-ink/35">
-        {sizeFor(product.handle)}
+        {sizeFor(product)}
       </p>
     </Link>
   );
