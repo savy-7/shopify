@@ -5,6 +5,7 @@ import Footer from "@/components/layout/Footer";
 import { CartProvider } from "@/components/cart/CartProvider";
 import CartDrawer from "@/components/cart/CartDrawer";
 import MetaPixel from "@/components/analytics/MetaPixel";
+import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import { META_DOMAIN_VERIFICATION } from "@/lib/brand/analytics";
 import "./globals.css";
 
@@ -90,6 +91,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body className="flex min-h-full flex-col bg-paper text-ink">
         <MetaPixel />
+        <GoogleAnalytics />
         <CartProvider>
           <Header />
           <main className="flex-1">{children}</main>

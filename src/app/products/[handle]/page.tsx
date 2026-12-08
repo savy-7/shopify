@@ -5,6 +5,11 @@ import Reveal from "@/components/ui/Reveal";
 import ProductCard from "@/components/product/ProductCard";
 import BuyBar from "@/components/product/BuyBar";
 import ProductGallery from "@/components/product/ProductGallery";
+import DeliveryNote from "@/components/product/DeliveryNote";
+import PaymentIcons from "@/components/ui/PaymentIcons";
+import BulkOrderNote from "@/components/gifting/BulkOrderNote";
+import Reviews from "@/components/reviews/Reviews";
+import TrackProductView from "@/components/analytics/TrackProductView";
 import { getProductByHandle, getProducts, orderProducts } from "@/lib/shopify/products";
 import { formatMoney } from "@/lib/format";
 import {
@@ -122,9 +127,15 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
             </div>
           )}
 
-          <p className="mt-4 font-numeral text-[0.6rem] uppercase tracking-[0.18em] text-ink/35">
-            Secure checkout on Shopify
+          <DeliveryNote className="mt-5" />
+
+          <PaymentIcons className="mt-5" />
+
+          <p className="mt-3 font-numeral text-[0.6rem] uppercase tracking-[0.18em] text-ink/35">
+            Secure payment by Razorpay
           </p>
+
+          {hamper && <BulkOrderNote className="mt-6" />}
 
           {product.descriptionHtml ? (
             <div
@@ -144,6 +155,12 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
           )}
         </div>
       </div>
+
+      {amount > 0 && (
+        <TrackProductView id={product.id} title={product.title} price={amount} />
+      )}
+
+      <Reviews productId={product.id} />
 
       {related.length > 0 && (
         <section className="mx-auto max-w-[110rem] px-5 py-20 sm:px-8 lg:py-28">

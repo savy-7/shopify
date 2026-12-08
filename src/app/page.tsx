@@ -7,6 +7,7 @@ import Range from "@/components/home/Range";
 import Trust from "@/components/home/Trust";
 import Gifting from "@/components/home/Gifting";
 import Closing from "@/components/home/Closing";
+import InstagramStrip from "@/components/home/InstagramStrip";
 import Ticker from "@/components/ui/Ticker";
 import { getProducts, orderProducts } from "@/lib/shopify/products";
 import { isHamper } from "@/lib/brand/palette";
@@ -33,6 +34,7 @@ export default async function Home() {
       <Range products={products} />
       <Trust />
       <Gifting hampers={hampers} />
+      <InstagramStrip />
       <Closing />
     </>
   );

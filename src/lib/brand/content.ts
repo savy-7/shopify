@@ -167,3 +167,37 @@ export const MARKETPLACES: {
   // on them — assets are still in public/brand/marketplaces/ (Instamart's
   // isn't, see AvailableOn.tsx's note) for whenever that's confirmed.
 ];
+
+/**
+ * Shown beside Add to cart. These are promises made to buyers, so keep them
+ * in step with Shopify: the delivery window with Settings → Policies →
+ * Shipping policy, the free-delivery threshold with Settings → Shipping and
+ * delivery.
+ */
+export const DELIVERY = {
+  time: "3–7 business days",
+  freeAbove: 499,
+} as const;
+
+/**
+ * What Razorpay, the one payment method at checkout, accepts. Cash on
+ * Delivery is not listed because checkout does not offer it.
+ */
+export const PAYMENT_METHODS = [
+  { name: "UPI", logo: "/brand/payments/upi.svg" },
+  { name: "Google Pay", logo: "/brand/payments/gpay.svg" },
+  { name: "PhonePe", logo: "/brand/payments/phonepe.svg" },
+  { name: "Paytm", logo: "/brand/payments/paytm.svg" },
+  { name: "Visa", logo: "/brand/payments/visa.svg" },
+  { name: "Mastercard", logo: "/brand/payments/mastercard.svg" },
+  { name: "RuPay", logo: "/brand/payments/rupay.svg" },
+] as const;
+
+/**
+ * Photographs for the homepage Instagram section. Put the files in
+ * public/brand/instagram/ and list them here; until then the section shows
+ * the link to the account and no pictures. Real photographs only.
+ *
+ * e.g. { src: "/brand/instagram/packing.jpg", alt: "Packing an order" }
+ */
+export const INSTAGRAM_PHOTOS: { src: string; alt: string }[] = [];

@@ -41,6 +41,8 @@ export type Cart = {
   id: string;
   checkoutUrl: string;
   totalQuantity: number;
+  /** Carries the gift message; Shopify shows it on the order as "Notes". */
+  note: string | null;
   cost: {
     subtotalAmount: Money;
     totalAmount: Money;

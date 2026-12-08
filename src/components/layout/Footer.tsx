@@ -3,6 +3,7 @@ import { shopifyFetch } from "@/lib/shopify/client";
 import { SHOP_QUERY, type ShopQueryResult } from "@/lib/shopify/queries";
 import { ADDRESS, FSSAI_LICENCE, INSTAGRAM, SUPPORT_EMAIL, TAGLINE } from "@/lib/brand/content";
 import AvailableOn from "@/components/ui/AvailableOn";
+import PaymentIcons from "@/components/ui/PaymentIcons";
 import InstagramGlyph from "@/components/ui/InstagramGlyph";
 
 async function getShop(): Promise<ShopQueryResult["shop"]> {
@@ -86,7 +87,10 @@ export default async function Footer() {
           </div>
         </div>
 
-        <AvailableOn className="mt-12" />
+        <div className="mt-12 flex flex-wrap items-end justify-between gap-8">
+          <AvailableOn />
+          <PaymentIcons label="We accept" />
+        </div>
 
         <div className="mt-16 flex flex-col gap-5 border-t border-ink/10 pt-7 sm:flex-row sm:items-start sm:justify-between">
           <div className="font-numeral text-[0.62rem] tracking-[0.15em] text-ink/40">

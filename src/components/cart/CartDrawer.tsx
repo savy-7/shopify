@@ -4,12 +4,13 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "./CartProvider";
+import CheckoutPanel from "./CheckoutPanel";
 import { formatMoney } from "@/lib/format";
-import { ACCENT_HEX, accentOf, isHamper, packClassName } from "@/lib/brand/palette";
+import { ACCENT_HEX, accentOf, isHamper, packClassName, sizeFor } from "@/lib/brand/palette";
 import NutIcon, { iconForHandle } from "@/components/ui/NutIcon";
 
 export default function CartDrawer() {
-  const { cart, isOpen, isPending, pendingLineIds, error, close, updateQuantity, removeItem } =
+  const { cart, isOpen, pendingLineIds, error, close, updateQuantity, removeItem } =
     useCart();
   const headingRef = useRef<HTMLHeadingElement>(null);
 
@@ -140,7 +141,7 @@ export default function CartDrawer() {
                           />
                           {line.merchandise.product.title}
                         </p>
-                        <p className="mt-0.5 font-numeral text-xs text-ink/40">250 g</p>
+                        <p className="mt-0.5 font-numeral text-xs text-ink/40">{sizeFor(product)}</p>
                       </div>
                       <button
                         type="button"
@@ -188,27 +189,7 @@ export default function CartDrawer() {
           </ul>
         )}
 
-        {!isEmpty && cart && (
-          <div className="border-t border-ink/10 px-6 py-5">
-            <div className="flex items-center justify-between font-numeral text-sm">
-              <span className="text-ink/50 uppercase tracking-[0.15em]">Subtotal</span>
-              <span className="text-base font-bold tabular-nums">
-                {formatMoney(cart.cost.subtotalAmount)}
-              </span>
-            </div>
-            <p className="mt-1.5 text-xs text-ink/40">
-              Shipping and taxes calculated at checkout. Ships within India only.
-            </p>
-
-            <a
-              href={cart.checkoutUrl}
-              className="mt-5 block rounded-full bg-ink px-7 py-4 text-center font-numeral text-[0.7rem] uppercase tracking-[0.2em] text-paper transition-opacity hover:opacity-90"
-              aria-disabled={isPending}
-            >
-              Checkout — {formatMoney(cart.cost.totalAmount)}
-            </a>
-          </div>
-        )}
+        {!isEmpty && cart && <CheckoutPanel cart={cart} />}
       </div>
     </div>
   );

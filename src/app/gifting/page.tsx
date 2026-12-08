@@ -5,6 +5,7 @@ import Reveal from "@/components/ui/Reveal";
 import Botanical from "@/components/ui/Botanical";
 import ProductCard from "@/components/product/ProductCard";
 import WaitlistForm from "@/components/gifting/WaitlistForm";
+import BulkOrderNote from "@/components/gifting/BulkOrderNote";
 import { getProducts } from "@/lib/shopify/products";
 import { isHamper } from "@/lib/brand/palette";
 
@@ -86,6 +87,10 @@ export default async function GiftingPage() {
           </ul>
         </section>
       )}
+
+      <div className="mx-auto mt-12 max-w-[110rem] px-5 sm:px-8">
+        <BulkOrderNote />
+      </div>
 
       {/* Still to come. */}
       <section className="mx-auto mt-20 max-w-[110rem] px-5 sm:px-8 lg:mt-28">

@@ -9,7 +9,13 @@ import {
   useTransition,
   type ReactNode,
 } from "react";
-import { addToCart, changeCartLineQuantity, removeFromCart } from "@/app/cart/actions";
+import {
+  addToCart,
+  changeCartLineQuantity,
+  removeFromCart,
+  setGiftNote,
+} from "@/app/cart/actions";
+import { trackAddToCart } from "@/lib/brand/track";
 import type { Cart } from "@/lib/shopify/types";
 
 type CartContextValue = {
@@ -28,6 +34,8 @@ type CartContextValue = {
   addItem: (merchandiseId: string, quantity?: number) => void;
   updateQuantity: (lineId: string, quantity: number) => void;
   removeItem: (lineId: string) => void;
+  /** Resolves true once Shopify has the note, so checkout can wait for it. */
+  saveNote: (note: string) => Promise<boolean>;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -93,6 +101,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
             (e) => e.node.merchandise.id === merchandiseId
           )?.node;
           const added = (line?.quantity ?? 0) - previousQuantity;
+          if (line && added > 0) {
+            trackAddToCart({
+              id: merchandiseId,
+              title: line.merchandise.product.title,
+              price: Number(line.cost.totalAmount.amount) / line.quantity,
+              quantity: added,
+            });
+          }
           if (line && added < quantity) {
             setError(
               line.quantity > previousQuantity
@@ -146,6 +162,19 @@ export function CartProvider({ children }: { children: ReactNode }) {
     });
   }, []);
 
+  const saveNote = useCallback(async (note: string) => {
+    setError(null);
+    try {
+      const result = await setGiftNote(note);
+      if (result.cart) setCart(result.cart);
+      if (result.error) setError(result.error);
+      return !result.error;
+    } catch {
+      setError("Could not save your gift note. Please try again.");
+      return false;
+    }
+  }, []);
+
   return (
     <CartContext.Provider
       value={{
@@ -160,6 +189,7 @@ export function CartProvider({ children }: { children: ReactNode }) {
         addItem,
         updateQuantity,
         removeItem,
+        saveNote,
       }}
     >
       {children}

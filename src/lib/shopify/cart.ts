@@ -5,6 +5,7 @@ import {
   CART_LINES_ADD_MUTATION,
   CART_LINES_UPDATE_MUTATION,
   CART_LINES_REMOVE_MUTATION,
+  CART_NOTE_UPDATE_MUTATION,
 } from "./cart-queries";
 import type { Cart } from "./types";
 
@@ -136,5 +137,28 @@ export async function removeCartLine(
   } catch (error) {
     console.error(`[shopify] removeCartLine(${cartId}) failed:`, error);
     return { cart: null, error: "Could not remove that item. Please try again." };
+  }
+}
+
+export async function updateCartNote(
+  cartId: string,
+  note: string
+): Promise<{ cart: Cart | null; error: string | null }> {
+  try {
+    const data = await shopifyFetch<
+      { cartNoteUpdate: { cart: Cart | null; userErrors: UserError[] } },
+      { cartId: string; note: string }
+    >({
+      query: CART_NOTE_UPDATE_MUTATION,
+      variables: { cartId, note },
+      revalidate: DYNAMIC,
+    });
+    return {
+      cart: data.cartNoteUpdate.cart,
+      error: firstError(data.cartNoteUpdate.userErrors),
+    };
+  } catch (error) {
+    console.error(`[shopify] updateCartNote(${cartId}) failed:`, error);
+    return { cart: null, error: "Could not save your gift note. Please try again." };
   }
 }

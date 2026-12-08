@@ -20,3 +20,10 @@ export const META_PIXEL_ID = "2157315598491684";
 
 /** Meta Business domain verification token (Business settings → Brand safety). */
 export const META_DOMAIN_VERIFICATION = "ixdmdvgnn61ycp7kzyley37xeunkhk";
+
+/**
+ * GA4 measurement id, "G-XXXXXXXXXX" (Google Analytics → Admin → Data streams
+ * → your web stream). Public by nature, like the ids above. Nothing loads
+ * while this is empty.
+ */
+export const GA_MEASUREMENT_ID: string = "";

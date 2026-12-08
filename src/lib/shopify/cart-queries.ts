@@ -9,6 +9,7 @@ const CART_FRAGMENT = `#graphql
     id
     checkoutUrl
     totalQuantity
+    note
     cost {
       subtotalAmount {
         amount
@@ -117,6 +118,21 @@ export const CART_LINES_REMOVE_MUTATION = `#graphql
   ${CART_FRAGMENT}
   mutation CartLinesRemove($cartId: ID!, $lineIds: [ID!]!) {
     cartLinesRemove(cartId: $cartId, lineIds: $lineIds) {
+      cart {
+        ...CartFields
+      }
+      userErrors {
+        field
+        message
+      }
+    }
+  }
+`;
+
+export const CART_NOTE_UPDATE_MUTATION = `#graphql
+  ${CART_FRAGMENT}
+  mutation CartNoteUpdate($cartId: ID!, $note: String!) {
+    cartNoteUpdate(cartId: $cartId, note: $note) {
       cart {
         ...CartFields
       }

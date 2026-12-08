@@ -1,7 +1,13 @@
 "use server";
 
 import { cookies } from "next/headers";
-import { addCartLine, createCart, removeCartLine, updateCartLine } from "@/lib/shopify/cart";
+import {
+  addCartLine,
+  createCart,
+  removeCartLine,
+  updateCartLine,
+  updateCartNote,
+} from "@/lib/shopify/cart";
 import { CART_COOKIE_NAME, CART_COOKIE_MAX_AGE } from "@/lib/shopify/cart-cookie";
 import type { Cart } from "@/lib/shopify/types";
 
@@ -75,6 +81,12 @@ export async function removeFromCart(lineId: string): Promise<CartActionResult> 
   const cartId = await readCartId();
   if (!cartId) return { cart: null, error: "Your cart has expired." };
   return removeCartLine(cartId, lineId);
+}
+
+export async function setGiftNote(note: string): Promise<CartActionResult> {
+  const cartId = await readCartId();
+  if (!cartId) return { cart: null, error: "Your cart has expired." };
+  return updateCartNote(cartId, note.trim().slice(0, 300));
 }
 
 /** Not currently wired to a control, but the clean way to abandon a broken cart. */
