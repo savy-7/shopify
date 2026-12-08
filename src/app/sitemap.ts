@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { getProducts } from "@/lib/shopify/products";
 
-const SITE = "https://goodnesscrafted.com";
+const SITE = "https://www.goodnesscrafted.com";
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   // Unpriced products show "not yet available", so they aren't advertised.
