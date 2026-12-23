@@ -175,6 +175,7 @@ export const MARKETPLACES: {
  * delivery.
  */
 export const DELIVERY = {
+  dispatch: "1–2 business days",
   time: "3–7 business days",
   freeAbove: 499,
 } as const;

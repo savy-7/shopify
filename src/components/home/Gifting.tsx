@@ -36,8 +36,8 @@ export default function Gifting({ hampers = [] }: { hampers?: Product[] }) {
             </p>
             <Botanical name="sprig-pair" className="mt-5 h-[12px] w-[120px] text-paper/40" />
             <h2 className="mt-6 text-[2.4rem] leading-[0.95] font-semibold tracking-[-0.012em] sm:text-5xl lg:text-[3.4rem]">
-              Hampers for{" "}
-              <span className="font-serif font-normal italic">Diwali.</span>
+              Gifting &amp;{" "}
+              <span className="font-serif font-normal italic">hampers</span>
             </h2>
             <p className="mt-6 max-w-lg leading-relaxed text-paper/80">
               Four premium packs, boxed in an elegant gift case with gold

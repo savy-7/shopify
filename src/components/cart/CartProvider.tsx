@@ -5,6 +5,7 @@ import {
   useCallback,
   useContext,
   useEffect,
+  useRef,
   useState,
   useTransition,
   type ReactNode,
@@ -34,6 +35,13 @@ type CartContextValue = {
   addItem: (merchandiseId: string, quantity?: number) => void;
   updateQuantity: (lineId: string, quantity: number) => void;
   removeItem: (lineId: string) => void;
+  /**
+   * The gift note as typed, shared by the product page and the cart drawer.
+   * Null until the buyer types. Held here so a note written before the cart
+   * exists is saved on it as soon as the first item is added.
+   */
+  noteDraft: string | null;
+  setNoteDraft: (note: string) => void;
   /** Resolves true once Shopify has the note, so checkout can wait for it. */
   saveNote: (note: string) => Promise<boolean>;
 };
@@ -47,6 +55,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
   const [error, setError] = useState<string | null>(null);
   const [isPending, startTransition] = useTransition();
   const [pendingLineIds, setPendingLineIds] = useState<Set<string>>(new Set());
+  const [noteDraft, setNoteDraftState] = useState<string | null>(null);
+  // addItem is a long-lived callback; it reads the draft through this ref
+  // rather than being rebuilt on every keystroke.
+  const noteDraftRef = useRef<string | null>(null);
+  const setNoteDraft = useCallback((note: string) => {
+    noteDraftRef.current = note;
+    setNoteDraftState(note);
+  }, []);
 
   // Picks up whatever cart the visitor's cookie points at. Kept out of the
   // root layout (see /api/cart) so the rest of the app stays statically
@@ -101,6 +117,14 @@ export function CartProvider({ children }: { children: ReactNode }) {
             (e) => e.node.merchandise.id === merchandiseId
           )?.node;
           const added = (line?.quantity ?? 0) - previousQuantity;
+
+          // A note written on the product page, before there was a cart.
+          const draft = noteDraftRef.current;
+          if (draft !== null && draft.trim() !== (result.cart.note ?? "")) {
+            const saved = await setGiftNote(draft);
+            if (saved.cart) setCart(saved.cart);
+            else if (saved.error) setError(saved.error);
+          }
           if (line && added > 0) {
             trackAddToCart({
               id: merchandiseId,
@@ -189,6 +213,8 @@ export function CartProvider({ children }: { children: ReactNode }) {
         addItem,
         updateQuantity,
         removeItem,
+        noteDraft,
+        setNoteDraft,
         saveNote,
       }}
     >

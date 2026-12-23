@@ -8,6 +8,7 @@ import ProductGallery from "@/components/product/ProductGallery";
 import DeliveryNote from "@/components/product/DeliveryNote";
 import PaymentIcons from "@/components/ui/PaymentIcons";
 import BulkOrderNote from "@/components/gifting/BulkOrderNote";
+import GiftNote from "@/components/product/GiftNote";
 import Reviews from "@/components/reviews/Reviews";
 import TrackProductView from "@/components/analytics/TrackProductView";
 import { getProductByHandle, getProducts, orderProducts } from "@/lib/shopify/products";
@@ -114,6 +115,10 @@ export default async function ProductPage({ params }: PageProps<"/products/[hand
           >
             {amount > 0 ? formatMoney(product.priceRange.minVariantPrice) : "Price coming soon"}
           </p>
+
+          {hamper && variant && amount > 0 && product.availableForSale && (
+            <GiftNote className="mt-7" />
+          )}
 
           {variant && amount > 0 ? (
             <BuyBar

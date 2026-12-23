@@ -7,8 +7,10 @@ export default function DeliveryNote({ className = "" }: { className?: string })
 
   return (
     <ul className={`space-y-1 text-sm text-ink/70 ${className}`}>
+      <li>Dispatched in {DELIVERY.dispatch}</li>
       <li>Delivered in {DELIVERY.time} after dispatch</li>
       <li>Free delivery above {threshold}</li>
+      <li>Shipping charges shown at checkout</li>
     </ul>
   );
 }

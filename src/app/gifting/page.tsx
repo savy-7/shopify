@@ -49,7 +49,7 @@ export default async function GiftingPage() {
             style={{ animationDelay: "170ms" }}
           >
             Four premium packs, boxed in an elegant gift case with gold accents.
-            Made for Diwali, for celebrations, and for corporate gifting.
+            For celebrations and for corporate gifting.
           </p>
         </div>
       </header>

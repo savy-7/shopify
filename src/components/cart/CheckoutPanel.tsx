@@ -14,12 +14,11 @@ import type { Cart } from "@/lib/shopify/types";
  * It arrives on the order in Shopify admin under "Notes".
  */
 export default function CheckoutPanel({ cart }: { cart: Cart }) {
-  const { isPending, saveNote } = useCart();
-  // Null until the buyer types, so a note saved earlier shows through.
-  const [draft, setDraft] = useState<string | null>(null);
+  const { isPending, saveNote, noteDraft, setNoteDraft } = useCart();
   const [leaving, setLeaving] = useState(false);
   const saved = cart.note ?? "";
-  const note = draft ?? saved;
+  // A draft of null means nothing typed yet, so a saved note shows through.
+  const note = noteDraft ?? saved;
 
   const checkout = async (event: MouseEvent<HTMLAnchorElement>) => {
     trackBeginCheckout(Number(cart.cost.totalAmount.amount));
@@ -43,7 +42,7 @@ export default function CheckoutPanel({ cart }: { cart: Cart }) {
         <textarea
           id="gift-note"
           value={note}
-          onChange={(event) => setDraft(event.target.value)}
+          onChange={(event) => setNoteDraft(event.target.value)}
           maxLength={300}
           rows={2}
           placeholder="Your message to the person receiving this"
