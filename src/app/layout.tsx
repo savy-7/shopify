@@ -7,6 +7,7 @@ import CartDrawer from "@/components/cart/CartDrawer";
 import MetaPixel from "@/components/analytics/MetaPixel";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import { META_DOMAIN_VERIFICATION } from "@/lib/brand/analytics";
+import { INSTAGRAM, SITE_URL, SITE_NAME } from "@/lib/brand/content";
 import "./globals.css";
 
 /**
@@ -39,7 +40,13 @@ const mono = Azeret_Mono({
 });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://goodnesscrafted.com"),
+  // The www address is the real one (the bare domain redirects to it), so
+  // every absolute URL and canonical below is built on it.
+  metadataBase: new URL(SITE_URL),
+  applicationName: SITE_NAME,
+  // Per-page canonical, so a copy of the site on any other address (a
+  // *.vercel.app deployment) points search engines back here.
+  alternates: { canonical: "./" },
   title: {
     default: "Goodness Crafted | Premium Nuts, Dry Fruits & Blends",
     template: "%s | Goodness Crafted",
@@ -90,6 +97,30 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </noscript>
       </head>
       <body className="flex min-h-full flex-col bg-paper text-ink">
+        {/* Tells search engines the site's name, which they otherwise guess
+            from the address or the deployment host. */}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: SITE_NAME,
+                alternateName: ["GoodnessCrafted", "Goodness Crafted nuts and dry fruits"],
+                url: `${SITE_URL}/`,
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                name: SITE_NAME,
+                url: `${SITE_URL}/`,
+                logo: `${SITE_URL}/icon.png`,
+                sameAs: [INSTAGRAM.url],
+              },
+            ]).replace(/</g, "\\u003c"),
+          }}
+        />
         <MetaPixel />
         <GoogleAnalytics />
         <CartProvider>

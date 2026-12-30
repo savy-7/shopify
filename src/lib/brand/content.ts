@@ -7,6 +7,11 @@
  * this copy in section settings the Storefront API does not expose.
  */
 
+export const SITE_NAME = "Goodness Crafted";
+
+/** The address the site is served from; the bare domain redirects to it. */
+export const SITE_URL = "https://www.goodnesscrafted.com";
+
 export const TAGLINE = "Goodness, thoughtfully crafted.";
 
 /** Printed on every pack. */
