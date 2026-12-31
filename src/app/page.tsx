@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import IntroCurtain from "@/components/home/IntroCurtain";
 import Opening from "@/components/home/Opening";
 import Specimens from "@/components/home/Specimens";
@@ -12,6 +13,10 @@ import Ticker from "@/components/ui/Ticker";
 import { getProducts, orderProducts } from "@/lib/shopify/products";
 import { isHamper } from "@/lib/brand/palette";
 import { PACK_LINE } from "@/lib/brand/content";
+
+// The homepage names its own address: the "./" of the root layout comes out as
+// "/index" for this one page once it is deployed.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 export default async function Home() {
   const products = orderProducts(await getProducts(24));

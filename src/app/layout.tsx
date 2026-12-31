@@ -107,7 +107,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
                 "@context": "https://schema.org",
                 "@type": "WebSite",
                 name: SITE_NAME,
-                alternateName: ["GoodnessCrafted", "Goodness Crafted nuts and dry fruits"],
+                alternateName: ["GoodnessCrafted", "goodnesscrafted.com"],
                 url: `${SITE_URL}/`,
               },
               {

@@ -12,7 +12,7 @@ import { isHamper } from "@/lib/brand/palette";
 export const metadata: Metadata = {
   title: "Gifting & Hampers",
   description:
-    "Festive hampers from Goodness Crafted — four premium packs, boxed and ready to gift. Made for Diwali, celebrations and corporate gifting.",
+    "Festive hampers from Goodness Crafted — four premium packs, boxed and ready to gift. For celebrations and for corporate gifting.",
 };
 
 /**
