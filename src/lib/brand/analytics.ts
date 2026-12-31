@@ -26,4 +26,4 @@ export const META_DOMAIN_VERIFICATION = "ixdmdvgnn61ycp7kzyley37xeunkhk";
  * → your web stream). Public by nature, like the ids above. Nothing loads
  * while this is empty.
  */
-export const GA_MEASUREMENT_ID: string = "";
+export const GA_MEASUREMENT_ID: string = "G-LVN68NS3T4";
